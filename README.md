@@ -15,6 +15,13 @@ A full-stack web application that allows users to upload, visualize, and manipul
 - **Frontend:** React, Vite, React Router, Three.js, React Three Fiber, React Three Drei, Axios.
 - **Backend:** Node.js, Express, MongoDB (Mongoose), JSON Web Tokens (JWT), Multer (for file uploads).
 
+
+# Screenshot
+<img width="1882" height="895" alt="Screenshot 2026-05-10 205950" src="https://github.com/user-attachments/assets/2b037e79-9208-4cb3-b654-13d20d00cf04" />
+<img width="1888" height="910" alt="Screenshot 2026-05-10 151723" src="https://github.com/user-attachments/assets/82f6eed2-4366-49b4-9228-264b54ffd918" />
+<img width="1899" height="922" alt="Screenshot 2026-05-10 151759" src="https://github.com/user-attachments/assets/016a9f64-41af-49bc-acd6-b366b50d3d7e" />
+
+
 ## Local Setup
 
 ### Prerequisites
@@ -59,44 +66,4 @@ A full-stack web application that allows users to upload, visualize, and manipul
 
 ---
 
-## Deployment to AWS
-
-To host this application on AWS, you can use a combination of EC2 (for the backend), S3 + CloudFront (for the frontend), and MongoDB Atlas (or DocumentDB/EC2-hosted MongoDB).
-
-### 1. Database (MongoDB)
-It is highly recommended to use **MongoDB Atlas** for a managed, highly available database. 
-1. Create a free cluster on MongoDB Atlas.
-2. Get your connection string.
-3. Update the `MONGODB_URI` in your backend environment variables to this connection string.
-
-### 2. Backend (Node.js/Express) on EC2
-1. Launch an **Ubuntu EC2 instance** on AWS.
-2. Configure the Security Group to allow inbound traffic on ports 22 (SSH), 80 (HTTP), 443 (HTTPS), and 5000 (if bypassing reverse proxy temporarily).
-3. SSH into the instance and install Node.js and PM2:
-   ```bash
-   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-   sudo apt-get install -y nodejs
-   sudo npm install -g pm2
-   ```
-4. Clone your repository or copy your `backend` folder to the instance.
-5. Run `npm install` inside the `backend` folder.
-6. Create an `.env` file on the server with `PORT=5000`, `MONGODB_URI="..."`, and `JWT_SECRET="..."`.
-7. Start the server with PM2:
-   ```bash
-   pm2 start server.js --name "3d-backend"
-   ```
-8. (Optional but recommended) Set up **Nginx** as a reverse proxy to route traffic from port 80 to port 5000, and secure it with Let's Encrypt SSL.
-
-### 3. File Storage (AWS S3) - Optional Enhancement
-Currently, 3D models are saved locally in the `backend/uploads` folder. For a production AWS environment, it is better to upload these files directly to an **S3 Bucket**:
-1. Create an S3 Bucket and configure CORS.
-2. Modify the backend `multer` configuration to use `multer-s3` and the `aws-sdk`.
-3. Save the S3 URL in the database instead of the local file path.
-
-### 4. Frontend (React) on S3 & CloudFront
-1. In your `frontend` directory, ensure API endpoints point to your deployed EC2 backend URL (e.g., `https://api.yourdomain.com`).
-2. Run `npm run build` to generate the production bundle in the `dist` folder.
-3. Create an **S3 Bucket** on AWS (e.g., `my-3d-app-frontend`) and enable "Static website hosting".
-4. Upload the contents of the `dist` folder to this S3 bucket.
-5. Set the bucket policy to allow public read access.
-6. (Optional) Create a **CloudFront Distribution** pointing to your S3 bucket to provide a CDN (faster global loading times) and SSL/HTTPS. Set the default root object to `index.html`, and configure error pages to return `/index.html` with a 200 status code (necessary for React Router).
+* pointing to your S3 bucket to provide a CDN (faster global loading times) and SSL/HTTPS. Set the default root object to `index.html`, and configure error pages to return `/index.html` with a 200 status code (necessary for React Router).
